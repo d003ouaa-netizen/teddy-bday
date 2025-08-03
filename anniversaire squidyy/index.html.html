@@ -1,0 +1,192 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Squiddy!</title>
+  <style>  
+    body {
+      margin: 0;
+      padding: 0;
+      background: pink;
+      overflow-x: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      height: 100vh;
+      padding: 20px 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    .gift-box {
+      width: 120px;
+      max-width: 80%;
+      background: none;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.1);
+    }
+
+    .btn {
+      background-color: #ff69b4;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 4px #c14482;
+      transition: transform 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px #c14482;
+    }
+
+    .message {
+      display: none;
+      color: white;
+      font-size: 18px;
+      margin-top: 30px;
+      white-space: pre-line;
+      text-shadow: 2px 2px 4px #000;
+      padding: 0 10px;
+    }
+
+    .next-btn {
+      display: none;
+      margin-top: 25px;
+    }
+
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: float 10s infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .character-img {
+      position: absolute;
+      width: 120px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+      transition: transform 0.5s ease;
+    }
+
+    .character-img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .left-img {
+      left: 10px;
+      bottom: 80px;
+    }
+
+    .right-img {
+      right: 10px;
+      bottom: 80px;
+    }
+
+    .bottom-img {
+      bottom: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .gift-box { width: 100px; }
+      .character-img { width: 100px; }
+      .message { font-size: 16px; }
+      .btn { font-size: 14px; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="birthdaygift.png" class="gift-box" id="gift" alt="Gift Box"/>
+  <button class="btn" onclick="startSurprise()">Press here</button>
+  <div class="message" id="message"></div>
+  <a href="us.html" class="btn next-btn" id="nextPage">Wanna see us? Press here</a>
+</div>
+
+<img src="spongysquidy.png" class="character-img left-img hidden" id="leftImg" />
+<img src="spongysquidyy.png" class="character-img right-img hidden" id="rightImg" />
+<img src="spongysquidyyy.png" class="character-img bottom-img hidden" id="bottomImg" style="position: absolute; left: 50%; transform: translateX(-50%);" />
+
+<audio id="music">
+  <source src="birthdaymusic.dat" type="audio/mp3">
+</audio>
+
+<script>
+  const messageText = `happy bdaaay, beautiful soul\n\nHappy bdaaay squiddyy 🤍🤍\n\nHappy bdaaay to the most intelligent, mature, handsome, kind and understanding man everrrr\n\nHappy bdaaay teddy 🤍🤍`;
+  const messageEl = document.getElementById('message');
+  const music = document.getElementById('music');
+  const nextBtn = document.getElementById('nextPage');
+
+  function startSurprise() {
+    document.querySelector('.gift-box').style.display = 'none';
+    document.querySelector('.btn').style.display = 'none';
+    document.getElementById('leftImg').classList.remove('hidden');
+    document.getElementById('rightImg').classList.remove('hidden');
+    document.getElementById('bottomImg').classList.remove('hidden');
+    createHearts();
+    music.play();
+    typeMessage(0);
+  }
+
+  function typeMessage(i) {
+    if (i < messageText.length) {
+      messageEl.style.display = 'block';
+      messageEl.textContent += messageText.charAt(i);
+      setTimeout(() => typeMessage(i + 1), 50);
+    } else {
+      nextBtn.style.display = 'inline-block';
+    }
+  }
+
+  function createHearts() {
+    const colors = ['#ffffff', '#cccccc'];
+    for (let i = 0; i < 40; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.borderRadius = '50%';
+      document.body.appendChild(heart);
+    }
+  }
+</script>
+
+</body>
+</html>
